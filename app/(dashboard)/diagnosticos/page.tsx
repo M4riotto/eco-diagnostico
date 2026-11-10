@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Button } from "@/app/_components/ui/button";
 import {
   InputGroup,
@@ -13,6 +14,12 @@ import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Diagnósticos",
+  description:
+    "Gerencie e acompanhe o histórico completo de diagnósticos de sustentabilidade realizados pela sua instituição.",
+};
 
 async function getData(userId: string): Promise<Diagnostic[]> {
   const diagnostics = await prisma.diagnostic.findMany({

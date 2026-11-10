@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { Button } from "./_components/ui/button";
 import { LogInIcon } from "lucide-react";
@@ -5,6 +6,12 @@ import { SignInButton } from "@clerk/nextjs";
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import { prisma } from "./_lib/prisma";
+
+export const metadata: Metadata = {
+  title: "Eco Diagnóstico | Gestão e Avaliação ESG & Sustentabilidade",
+  description:
+    "Faça o diagnóstico ambiental da sua instituição e acompanhe a evolução dos 5 pilares ESG com inteligência artificial.",
+};
 
 export default async function Home() {
   const { userId } = await auth();

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Button } from "@/app/_components/ui/button";
 import CardEvolution from "./_components/card-evolution";
 import CardLastDiag from "../_components/card-last-diag";
@@ -11,6 +12,12 @@ import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Dashboard",
+  description:
+    "Visão geral e indicadores em tempo real da sustentabilidade e desempenho dos 5 pilares ESG da sua instituição.",
+};
 
 const pillarLabels: Record<Pillar, string> = {
   [Pillar.ENERGIA]: "Energia",

@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
 import { QuestionnaireFreeform } from "./_components/questionnaire";
 import { getDiagnosticQuestionsAction } from "./_actions/diagnostic-actions";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Novo Diagnóstico",
+  description:
+    "Responda ao questionário interativo dos 5 pilares para avaliar o nível de sustentabilidade da sua instituição.",
+};
 
 const PageQuestionarios = async () => {
   const questions = await getDiagnosticQuestionsAction();

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import { prisma } from "@/app/_lib/prisma";
@@ -9,6 +10,12 @@ import {
 import { FileChartColumn } from "lucide-react";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Central de Relatórios ESG",
+  description:
+    "Exporte documentos em PDF e planilhas CSV com filtros por período, análise de pilares e histórico completo de diagnósticos.",
+};
 
 export default async function RelatoriosPage() {
   const { userId } = await auth();

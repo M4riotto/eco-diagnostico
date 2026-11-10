@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import { prisma } from "@/app/_lib/prisma";
@@ -7,6 +8,12 @@ import { UserButton } from "@clerk/nextjs";
 import { Toaster } from "sonner";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Cadastro da Instituição",
+  description:
+    "Cadastre sua instituição ou empresa para iniciar os diagnósticos ambientais no Eco Diagnóstico.",
+};
 
 export default async function OnboardingPage() {
   const { userId } = await auth();

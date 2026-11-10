@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { DataTable } from "../_components/data-table";
 import CardAverageEvolution from "./_components/card-average-evolution";
 import CardEvolutActually from "./_components/card-evolut-actually";
@@ -17,6 +18,12 @@ import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Evolução da Sustentabilidade",
+  description:
+    "Acompanhe a trajetória histórica dos índices ESG, evolução por pilares e progresso da sustentabilidade ao longo do tempo.",
+};
 
 const pillarLabels: Record<Pillar, string> = {
   [Pillar.ENERGIA]: "Energia",

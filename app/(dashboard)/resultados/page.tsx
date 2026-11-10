@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { prisma } from "@/app/_lib/prisma";
 import CardLastDiag from "../_components/card-last-diag";
 import CardAreaCritic from "./_components/area-critic";
@@ -11,6 +12,12 @@ import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Resultados",
+  description:
+    "Resultados consolidados dos diagnósticos, índice de sustentabilidade geral e análise detalhada por área.",
+};
 
 const pillarLabels: Record<string, string> = {
   ENERGIA: "Energia",

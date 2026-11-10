@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import { prisma } from "@/app/_lib/prisma";
@@ -8,6 +9,12 @@ import { NotGeneratedState } from "./_components/not-generated-state";
 import { RecommendationsView } from "./_components/recommendations-view";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Recomendações e Plano Estratégico",
+  description:
+    "Plano de ação e diretrizes estratégicas personalizadas geradas por Inteligência Artificial especializada em sustentabilidade ESG.",
+};
 
 interface RecomendacoesPageProps {
   searchParams: Promise<{ id?: string }>;

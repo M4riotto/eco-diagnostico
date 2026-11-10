@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { TriangleAlert, AlertCircle, ArrowLeft } from "lucide-react";
@@ -13,6 +14,37 @@ export const dynamic = "force-dynamic";
 
 interface PageSlugResultProps {
   params: Promise<{ id: string }>;
+}
+
+export async function generateMetadata({
+  params,
+}: PageSlugResultProps): Promise<Metadata> {
+  const { id } = await params;
+  const diagnostic = await prisma.diagnostic.findUnique({
+    where: { id },
+    include: { institution: true },
+  });
+
+  if (!diagnostic) {
+    return {
+      title: "Diagnóstico Não Encontrado",
+      description: "O diagnóstico solicitado não foi encontrado.",
+    };
+  }
+
+  const score =
+    diagnostic.overallScore !== null ? Math.round(diagnostic.overallScore) : 0;
+  const dateFormatted = new Date(diagnostic.createdAt).toLocaleDateString(
+    "pt-BR"
+  );
+  const institutionName = diagnostic.institution?.name
+    ? ` • ${diagnostic.institution.name}`
+    : "";
+
+  return {
+    title: `Diagnóstico ${dateFormatted} (${score}/100)${institutionName}`,
+    description: `Detalhamento do diagnóstico de sustentabilidade realizado em ${dateFormatted}. Pontuação geral: ${score}/100.`,
+  };
 }
 
 const pillarLabels: Record<Pillar, string> = {

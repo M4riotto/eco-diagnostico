@@ -11,8 +11,12 @@ import { UserButton } from "@clerk/nextjs";
 import { prisma } from "../_lib/prisma";
 
 export const metadata: Metadata = {
-  title: "Eco Diagnóstico - Painel",
-  description: "Sistema de diagnóstico e evolução da sustentabilidade",
+  title: {
+    template: "%s | Eco Diagnóstico",
+    default: "Painel | Eco Diagnóstico",
+  },
+  description:
+    "Painel de controle, diagnóstico e acompanhamento de sustentabilidade e conformidade ESG.",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
