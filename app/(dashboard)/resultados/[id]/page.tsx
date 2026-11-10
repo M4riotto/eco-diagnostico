@@ -166,7 +166,7 @@ const PageSlugResult = async ({ params }: PageSlugResultProps) => {
             diagnosticId={id}
             initialPlan={diagnostic.actionPlan}
           />
-          <Link href="/recomendacoes" className="flex-1 min-w-[200px]">
+          <Link href={`/recomendacoes?id=${id}`} className="flex-1 min-w-[200px]">
             <Button
               variant="outline"
               className="border-primary text-primary hover:bg-primary/20 hover:text-primary/80 w-full p-4 font-medium"
